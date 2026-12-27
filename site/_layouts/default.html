@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{% if page.title == site.title %}{{ site.title }}: a manga reader for Android{% else %}{{ page.title }} - {{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ page.description }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:image" content="{{ '/banner.jpg' | absolute_url }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="icon" type="image/png" href="{{ '/icon.png' | relative_url }}">
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+</head>
+<body>
+<header>
+<a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/icon.png' | relative_url }}" alt="" width="36" height="36">M3MangaDex</a>
+<nav aria-label="Pages">
+<a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+<a href="{{ '/support/' | relative_url }}">Support</a>
+<a href="https://github.com/ricardo-duarte-av/M3MangaDex">GitHub</a>
+</nav>
+</header>
+<main>
+{{ content }}
+</main>
+<footer>
+<p>M3MangaDex is an unofficial app. It isn't made by or affiliated with MangaDex.</p>
+<p>The screenshots show the webcomic <a href="https://www.peppercarrot.com">Pepper&amp;Carrot</a> by David Revoy, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with covers cropped and pages scaled. He isn't affiliated with this app. The other covers are drawn for made-up titles. <a href="https://github.com/ricardo-duarte-av/M3MangaDex/blob/main/app/src/test/resources/showcase/CREDITS.md">Full credits</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+name: Website
+
+# https://ricardo-duarte-av.github.io/M3MangaDex/, from site/, the privacy policy and the screenshots.
+# Pull requests build it and take pictures of the pages, without publishing.
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "screenshots/**", "docs/privacy-policy.md", "docs/play-listing/graphics/**", ".github/workflows/site.yml"]
+  pull_request:
+    paths: ["site/**", "docs/privacy-policy.md", ".github/workflows/site.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add the privacy policy, icon and screenshots
+        run: |
+          set -euo pipefail
+          {
+            printf '%s\n' '---' 'layout: default' 'title: Privacy policy' \
+              'description: What M3MangaDex stores on your device and what it sends to MangaDex.' \
+              'permalink: /privacy/' '---'
+            cat docs/privacy-policy.md
+          } > site/privacy.md
+          cp docs/play-listing/graphics/icon-512.png site/icon.png
+          cp docs/play-listing/graphics/feature-graphic.jpg site/banner.jpg
+          for shot in $(grep -oP "/shots/\K[^']+" site/index.html); do
+            mkdir -p "site/shots/$(dirname "$shot")"
+            cp "screenshots/$shot" "site/shots/$shot"
+          done
+
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: site
+          destination: _site
+
+      - name: Check links and take pictures of the pages
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/web" pictures
+          ln -s "$PWD/_site" "$RUNNER_TEMP/web/M3MangaDex"
+          python3 -m http.server 8000 --directory "$RUNNER_TEMP/web" > /dev/null 2>&1 &
+          sleep 2
+          root=http://localhost:8000
+          # Everything of ours that a page points to has to exist.
+          for page in "" privacy/ support/; do
+            curl -fsS "$root/M3MangaDex/$page" | grep -oP '(?:href|src)="\K/M3MangaDex/[^"#]*' | sort -u |
+              while read -r link; do curl -fsS -o /dev/null "$root$link" || { echo "::error::$page links to missing $link"; exit 1; }; done
+            for width in 500 1280; do
+              google-chrome --headless=new --hide-scrollbars --virtual-time-budget=5000 --window-size=$width,3600 \
+                --screenshot="pictures/page-${page%/}-$width.png" "$root/M3MangaDex/$page"
+            done
+          done
+          google-chrome --headless=new --hide-scrollbars --virtual-time-budget=5000 --window-size=1280,3600 \
+            --blink-settings=preferredColorScheme=0 --screenshot=pictures/page-dark-1280.png "$root/M3MangaDex/"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: site-pictures
+          path: pictures
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    name: Publish
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

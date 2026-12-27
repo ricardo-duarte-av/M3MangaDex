@@ -1,25 +1,34 @@
-A M3MangaDex é um leitor não oficial e de código aberto para a MangaDex, feito com Material 3 Expressive.
-
-EXPLORAR E PESQUISAR
-• Novidades populares, atualizados recentemente, mais seguidos e mais bem avaliados
-• Pesquisa com sugestões imediatas, filtros (estado, demografia, idioma, etiquetas a incluir ou excluir) e ordenação
-• Capítulos nos seus idiomas, com outras traduções à distância de um toque
+A M3MangaDex é um leitor não oficial para a MangaDex. Abra a app e comece a ler: só precisa de uma conta para sincronizar a biblioteca.
 
 LER COM CONFORTO
-• Modos da esquerda para a direita, da direita para a esquerda, vertical e webtoon, escolhidos por manga
-• Zoom com dois dedos e toque duplo, ajuste ao ecrã ou à largura, e margens das digitalizações cortadas automaticamente
+• Da direita para a esquerda, da esquerda para a direita, vertical ou webtoon, guardado para cada manga
+• Zoom com dois dedos e toque duplo, páginas ajustadas ao ecrã ou à largura, e margens das digitalizações cortadas automaticamente
 • Páginas duplas em tablets e dobráveis na horizontal
-• Mudar de página com as teclas de volume, ecrã inteiro imersivo, progresso guardado
+• Mude de página com as teclas de volume, em ecrã inteiro, e continue onde parou
 
-A SUA BIBLIOTECA, SINCRONIZADA
+ENCONTRAR
+• Novidades populares, atualizados recentemente, mais seguidos e mais bem avaliados
+• Pesquisa com sugestões enquanto escreve, ordenação e filtros de estado, demografia, idioma e etiquetas a incluir ou excluir
+• Capítulos nos seus idiomas, com outras traduções à distância de um toque
+
+ACOMPANHAR
 • Inicie sessão com o seu cliente de API pessoal da MangaDex para sincronizar a biblioteca, os títulos seguidos e os capítulos lidos
-• Um feed de Novidades com os capítulos novos das mangas que segue
-• Notificações quando as mangas que segue têm capítulos novos
+• Os capítulos novos das mangas que segue, numa só lista
+• Uma notificação quando houver um capítulo novo, se quiser
 
-OFFLINE
-• Transfira capítulos e leia-os sem ligação
+LER OFFLINE
+• Transfira um capítulo, os cinco seguintes ou todos os que faltam ler, e leia-os sem ligação
 
 COM O ASPETO DO SEU TELEMÓVEL E DA MANGA
-• Cor dinâmica a partir do fundo do ecrã, e ecrãs com as cores da capa de cada manga
+• Cores do seu fundo de ecrã, e a página de cada manga com as cores da capa
+• Tema claro e escuro
+• Listas ao lado dos detalhes em tablets e dobráveis
 
-O conteúdo é disponibilizado pela MangaDex (mangadex.org) e pelos seus grupos de tradução, creditados no leitor. A M3MangaDex não tem qualquer ligação à MangaDex. Esta versão mostra apenas títulos classificados como Seguros e Sugestivos.
+PRIVADA
+• Sem anúncios, sem estatísticas, sem rastreio. A app só comunica com a MangaDex
+• A sua palavra-passe nunca é guardada
+• O código-fonte é público
+
+A M3MangaDex não é feita pela MangaDex nem está associada a ela. As mangas são disponibilizadas pela MangaDex (mangadex.org) e pelos seus grupos de tradução, creditados em cada capítulo. Esta versão mostra apenas títulos classificados como Seguros e Sugestivos.
+
+As imagens mostram a banda desenhada Pepper&Carrot (www.peppercarrot.com) de David Revoy, com a licença Creative Commons Atribuição 4.0 (creativecommons.org/licenses/by/4.0), com capas recortadas e páginas redimensionadas. O autor não está associado a esta app. Os outros títulos que aparecem são inventados.

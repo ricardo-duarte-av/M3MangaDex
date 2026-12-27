@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.m3mangadex.hilt)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.baselineprofile)
+    alias(libs.plugins.m3mangadex.screenshots)
 }
 
 // Release signing: keystore.properties (local, gitignored) first, then environment variables (CI).
@@ -131,4 +132,7 @@ dependencies {
     implementation(libs.coil)
     implementation(libs.coil.network.okhttp)
     implementation(libs.androidx.work.runtime.ktx)
+
+    // The showcase (store and README screenshots) builds the feature screens' paged lists itself.
+    testImplementation(libs.androidx.paging.compose)
 }

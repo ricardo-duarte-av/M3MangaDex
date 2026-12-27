@@ -12,6 +12,14 @@
     not used because it breaks on AGP 9.
   - `release`: creates a GitHub Release with `m3mangadex-vX.Y.Z-{debug,release}.apk`.
 
+Two more workflows keep the public pages up to date:
+
+- **`showcase.yml`** (on `v*` tags, or by hand) draws the screenshots, commits them to `main` with the README and
+  `docs/play-listing/`, updates the website, and attaches them to the GitHub Release. Pull with rebase afterwards.
+  Uploading them to Google Play is manual: see [docs/play-listing](docs/play-listing/README.md).
+- **`site.yml`** (when `site/`, the privacy policy or the screenshots change on `main`) publishes
+  <https://ricardo-duarte-av.github.io/M3MangaDex/>.
+
 ## Versioning
 
 `0.<milestone>.<build>` while a milestone is in progress (M3 → `0.3.0`, `0.3.1`, …). When a
@@ -73,7 +81,7 @@ Back up the keystore and its passwords. Never commit them: `*.jks` and `keystore
 ## One-time Play Console setup (manual)
 
 1. Create the app with package **`pt.aguiarvieira.m3mangadex`**. The package can't be changed later.
-2. Fill in the required declarations: privacy policy, data safety, content rating, target audience
+2. Fill in the store listing and the required declarations ([what to enter](docs/play-listing/README.md)): privacy policy, data safety, content rating, target audience
    and ads (there are none).
 3. Upload the **first AAB by hand** to Internal testing. The API cannot create the first release.
    Build it with `./gradlew :app:bundleRelease`.

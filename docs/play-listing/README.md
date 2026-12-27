@@ -1,18 +1,36 @@
-# Play listing material
+# Google Play listing
 
-- `en-US/` and `pt-PT/`: title, short description and full description, in fastlane `supply` layout,
-  ready to paste into the Play Console.
-- `graphics/icon-512.png` (store icon) and `graphics/feature-graphic-1024x500.png`.
-- Privacy policy: [`docs/privacy-policy.md`](../privacy-policy.md). Play needs a URL; the file's
-  GitHub link works:
-  <https://github.com/ricardo-duarte-av/M3MangaDex/blob/main/docs/privacy-policy.md>
+What to enter in the Play Console, under Grow > Store presence > Main store listing. Everything comes in English
+(`en-US/`) and Portuguese (`pt-PT/`). CI checks the lengths and counts (`scripts/check_listing.py`).
+
+| Field | Take it from |
+| --- | --- |
+| App name | `<language>/title.txt` |
+| Short description | `<language>/short_description.txt` |
+| Full description | `<language>/full_description.txt`. Keep the artwork credit at its end: the licence requires it |
+| App icon | `graphics/icon-512.png` |
+| Feature graphic | `graphics/feature-graphic.jpg` (1024 × 500), the same for both languages |
+| Phone screenshots | `<language>/images/phone/` (1080 × 1920), in the order of their numbers |
+| 7-inch and 10-inch tablet screenshots | `<language>/images/tablet/` (1920 × 1080), the same for both |
+
+| Elsewhere in the Console | Value |
+| --- | --- |
+| Website | <https://ricardo-duarte-av.github.io/M3MangaDex/> |
+| Privacy policy | <https://ricardo-duarte-av.github.io/M3MangaDex/privacy/> |
+| Support, and how to delete data | <https://ricardo-duarte-av.github.io/M3MangaDex/support/>, `#deleting-your-data` |
+
+The website is built from `site/` and [`docs/privacy-policy.md`](../privacy-policy.md). **Renaming the repository
+would break its addresses**, which Play and the app link to.
 
 ## Screenshots
 
-Take them on a device. Prefer titles whose covers are harmless and widely used, and avoid any page
-art: manga artwork is the publishers' copyright, and listings that feature it are a common reason
-for rejection. Settings, Library (with your own titles), the Downloads screen and the reader
-chrome over a title page all work.
+The `Showcase` workflow draws them, and the feature graphic, from the app's real screens
+(`app/src/test/.../showcase`), on every release tag or by hand: `gh workflow run showcase.yml`. Don't edit the files
+here: the next run replaces them.
+
+They never show manga from MangaDex: the artwork is the publishers' copyright, and listings that feature it are a
+common reason for rejection. See [the credits](../../app/src/test/resources/showcase/CREDITS.md). They also leave out
+the content ratings.
 
 ## Content rating questionnaire (IARC)
 
@@ -34,6 +52,8 @@ chrome over a title page all work.
     for login** (login itself is optional), and **encrypted in transit**. Purpose: *Account management*.
   - *App activity (pages read, library changes):* synced to the user's MangaDex account when logged
     in. Mark it **collected**, purpose *App functionality*.
+  - *App activity (in-app search history):* what is searched for goes to MangaDex to get the results.
+    Mark it **collected**, not shared, required, purpose *App functionality*.
   - No location, contacts, photos, messages, financial or health data. No analytics or advertising IDs.
 - **Is all data encrypted in transit?** Yes (HTTPS only).
 - **Can users request deletion?** Yes. The app's data is deleted by clearing it or uninstalling. Data in
