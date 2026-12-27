@@ -37,5 +37,7 @@
     <string name="settings_version">Versão %1$s</string>
     <string name="settings_credit">O conteúdo é disponibilizado pela MangaDex e pelos seus grupos de tradução. A M3MangaDex não tem qualquer ligação à MangaDex.</string>
     <string name="settings_mangadex">Abrir a MangaDex</string>
+    <string name="settings_website">Site do M3MangaDex</string>
+    <string name="settings_privacy">Política de privacidade</string>
     <string name="settings_source">Código-fonte</string>
 </resources>

@@ -107,6 +107,18 @@ Releases are cut by pushing a `v<versionName>` tag. See `RELEASE.md`.
   Login is limited to about 30 per hour, so don't retry in loops. Clean up test state (status, follow, read markers)
   afterwards.
 
+## Showcase (store and README pictures)
+
+- `app/src/test/.../showcase/ShowcaseTest.kt` draws the real `Screen`s into `app/build/{screenshots,store,screen-checks}`.
+  **A new screen or notable state gets a case there, in the same change.** It only draws; the features' goldens compare.
+- Pictures never show real manga. The art is Pepper&Carrot (CC BY, credited wherever the pictures appear) and drawn
+  covers. Its author prohibits AI-generated derivations: don't alter that art or write text about the comic
+  (`app/src/test/resources/showcase/CREDITS.md`).
+- `showcase.yml` commits `screenshots/`, `docs/play-listing/` pictures and the README table to `main`: never edit those
+  by hand, and pull with rebase before pushing.
+- When what the app stores or sends changes, update `docs/privacy-policy.md` (also the website's page) and the data
+  safety answers in `docs/play-listing/README.md`. Settings links to the website, so its addresses must keep working.
+
 ## Checks
 
 ```bash

@@ -19,6 +19,7 @@ import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldState
 import androidx.compose.material3.adaptive.navigationsuite.rememberNavigationSuiteScaffoldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -156,23 +157,12 @@ fun M3MangaDexApp(
     val covers = remember { CoverHolder() }
     CompositionLocalProvider(LocalCoverHolder provides covers) {
         CoverTheme(coverUrl = covers.current) {
-            NavigationSuiteScaffold(
+            M3MangaDexShell(
+                selected = current,
+                // Re-selecting the current tab pops it back to its root.
+                onSelect = { tab -> if (tab == current) stacks.getValue(tab).retainRoot() else current = tab },
                 modifier = modifier,
                 state = suiteState,
-                navigationSuiteItems = {
-                    TopLevel.entries.forEach { tab ->
-                        item(
-                            selected = tab == current,
-                            onClick = {
-                                // Re-selecting the current tab pops it back to its root.
-                                if (tab == current) stacks.getValue(tab).retainRoot() else current = tab
-                            },
-                            icon = { Icon(painterResource(tab.icon), contentDescription = null) },
-                            // One line even at large font sizes; wrapping split words mid-way.
-                            label = { Text(stringResource(tab.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        )
-                    }
-                },
             ) {
                 val backStack = stacks.getValue(current)
                 // Covers fly between a list and the details (and back, predictive back included).
@@ -304,6 +294,33 @@ fun M3MangaDexApp(
             }
         }
     }
+}
+
+/** The navigation bar, rail or drawer around [content]. Stateless, so the store screenshots show the real one. */
+@Composable
+fun M3MangaDexShell(
+    selected: TopLevel,
+    onSelect: (TopLevel) -> Unit,
+    modifier: Modifier = Modifier,
+    state: NavigationSuiteScaffoldState = rememberNavigationSuiteScaffoldState(),
+    content: @Composable () -> Unit,
+) {
+    NavigationSuiteScaffold(
+        modifier = modifier,
+        state = state,
+        navigationSuiteItems = {
+            TopLevel.entries.forEach { tab ->
+                item(
+                    selected = tab == selected,
+                    onClick = { onSelect(tab) },
+                    icon = { Icon(painterResource(tab.icon), contentDescription = null) },
+                    // One line even at large font sizes; wrapping split words mid-way.
+                    label = { Text(stringResource(tab.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                )
+            }
+        },
+        content = content,
+    )
 }
 
 /**

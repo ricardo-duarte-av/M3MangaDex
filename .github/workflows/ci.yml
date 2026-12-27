@@ -50,6 +50,9 @@ jobs:
           key: robolectric-${{ hashFiles('gradle/libs.versions.toml', '**/src/test/resources/robolectric.properties') }}
           restore-keys: robolectric-
 
+      - name: Google Play listing (text limits, pictures)
+        run: python3 scripts/check_listing.py
+
       - name: Static analysis (ktlint, detekt, Android lint, warning-free compile)
         run: ./gradlew spotlessCheck detekt lintDebug :app:lintPlayDebug compileDebugKotlin :app:compilePlayDebugKotlin :app:compileGithubDebugKotlin $GRADLE_ARGS
 

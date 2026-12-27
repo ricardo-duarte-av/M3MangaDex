@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
@@ -207,17 +208,11 @@ fun SettingsScreen(
                     Text(stringResource(R.string.settings_version, versionName))
                 }
             }
-            item {
+            items(LINKS) { (label, url) ->
                 ListItem(
-                    onClick = { uriHandler.openUri(MANGADEX_URL) },
+                    onClick = { uriHandler.openUri(url) },
                     trailingContent = { Icon(painterResource(DsR.drawable.ic_open_in_new), contentDescription = null) },
-                ) { Text(stringResource(R.string.settings_mangadex)) }
-            }
-            item {
-                ListItem(
-                    onClick = { uriHandler.openUri(SOURCE_URL) },
-                    trailingContent = { Icon(painterResource(DsR.drawable.ic_open_in_new), contentDescription = null) },
-                ) { Text(stringResource(R.string.settings_source)) }
+                ) { Text(stringResource(label)) }
             }
         }
     }
@@ -337,5 +332,13 @@ private val ContentRating.label: Int
             ContentRating.Erotica, ContentRating.Pornographic -> R.string.settings_rating_erotica
         }
 
-private const val MANGADEX_URL = "https://mangadex.org"
-private const val SOURCE_URL = "https://github.com/ricardo-duarte-av/M3MangaDex"
+private const val WEBSITE_URL = "https://ricardo-duarte-av.github.io/M3MangaDex/"
+
+/** The links under About. Google Play wants the privacy policy reachable from inside the app. */
+private val LINKS =
+    listOf(
+        R.string.settings_mangadex to "https://mangadex.org",
+        R.string.settings_website to WEBSITE_URL,
+        R.string.settings_privacy to "${WEBSITE_URL}privacy/",
+        R.string.settings_source to "https://github.com/ricardo-duarte-av/M3MangaDex",
+    )

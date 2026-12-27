@@ -25,3 +25,10 @@ play-service-account.json
 # Local agent notes (may contain credentials) — never commit
 CLAUDE.local.md
 .claude/
+
+# Added to the website by .github/workflows/site.yml
+/site/privacy.md
+/site/icon.png
+/site/banner.jpg
+/site/shots/
+/_site/

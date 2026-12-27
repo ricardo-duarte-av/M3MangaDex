@@ -1,25 +1,34 @@
-M3MangaDex is an unofficial, open-source reader for MangaDex, built with Material 3 Expressive.
-
-BROWSE AND SEARCH
-• Popular new titles, latest updates, most followed and top rated
-• Search with live suggestions, filters (status, demographic, language, tags to include or exclude) and sorting
-• Chapters in your languages, with other translations a tap away
+M3MangaDex is an unofficial reader for MangaDex. Open the app and start reading: you only need an account to sync your library.
 
 READ COMFORTABLY
-• Left-to-right, right-to-left, vertical and webtoon modes, chosen per manga
-• Pinch and double-tap zoom, page fit to screen or width, and scan borders cropped automatically
+• Right to left, left to right, vertical or webtoon, remembered for each manga
+• Pinch and double-tap zoom, pages fitted to the screen or the width, and scan borders trimmed automatically
 • Two-page spreads on tablets and foldables in landscape
-• Volume-key paging, immersive full screen, progress remembered
+• Turn pages with the volume keys, in full screen, and carry on where you stopped
 
-YOUR LIBRARY, IN SYNC
+FIND SOMETHING NEW
+• Popular new titles, latest updates, most followed and top rated
+• Search with suggestions as you type, sorting, and filters for status, demographic, language and tags to include or leave out
+• Chapters in your languages, with other translations a tap away
+
+KEEP UP
 • Log in with your MangaDex personal API client to sync your library, follows and read chapters
-• An Updates feed with new chapters of the manga you follow
-• Notifications when followed manga get new chapters
+• New chapters of the manga you follow, in one list
+• A notification when there is a new chapter, if you want one
 
-OFFLINE
-• Download chapters and read them without a connection
+READ OFFLINE
+• Download a chapter, the next five or all unread, and read them without a connection
 
 LOOKS LIKE YOUR PHONE, AND LIKE THE MANGA
-• Dynamic colour from your wallpaper, and screens tinted with each manga's cover colours
+• Colors from your wallpaper, and each manga's page in the colors of its cover
+• Light and dark
+• Lists beside details on tablets and foldables
 
-Content is provided by MangaDex (mangadex.org) and its scanlation groups, who are credited in the reader. M3MangaDex is not affiliated with MangaDex. This version shows titles rated Safe and Suggestive only.
+PRIVATE
+• No ads, no analytics, no tracking. The app talks only to MangaDex
+• Your password is never stored
+• The source code is public
+
+M3MangaDex is not made by or affiliated with MangaDex. The manga is provided by MangaDex (mangadex.org) and its scanlation groups, who are credited with each chapter. This version only shows titles rated Safe and Suggestive.
+
+The screenshots show the webcomic Pepper&Carrot (www.peppercarrot.com) by David Revoy, licensed under Creative Commons Attribution 4.0 (creativecommons.org/licenses/by/4.0), with covers cropped and pages scaled. He is not affiliated with this app. The other titles in them are made up.
